@@ -31,6 +31,7 @@ description: |
 | `--maas-text` | #0f172a | #f8fafc | 主文字 |
 | `--maas-text-secondary` | #475569 | #e2e8f0 | 次要文字 |
 | `--maas-text-tertiary` | #526174 | #94a3b8 | 辅助文字 |
+| `--maas-text-note` | 约 #677485 | 约 #7e8aa0 | 统计卡数字下方的注释（由 tertiary 调浅一级得出） |
 | `--maas-text-disabled` | #8a94a3 | #64748b | 占位符、禁用态 |
 | `--maas-text-success` | #4d7c0f | #a3e635 | 成功、正常、健康 |
 | `--maas-text-warning` | #a16207 | #d4a72c | 警告、降级 |
@@ -51,6 +52,8 @@ description: |
 | 表头 | `--maas-text-tertiary` |
 | 时间戳、ID、单位、脚注、计数、图例 | `--maas-text-tertiary` |
 | 空状态文字、未选中的 Tab / 分段项 | `--maas-text-tertiary` |
+| 统计卡大数字下方的注释、对比值、单位（如"预估金额，实际金额以出账为准""较昨日 —"） | `--maas-text-note` |
+| 侧边栏分组标题（控制台、接入与日志…） | `--maas-text-note` |
 | 输入框占位符、禁用的按钮和选项 | `--maas-text-disabled` |
 | 状态文字 | `--maas-text-success` / `-warning` / `-danger` |
 | 文字链接 | `--maas-text-link` |
@@ -58,6 +61,8 @@ description: |
 几条硬规则：
 
 - **按角色选颜色，不按"原来是什么灰"选**。同一角色在所有页面必须用同一个变量。
+- **`--maas-text-note` 只给统计卡注释和侧边栏分组标题用**：它用 `color-mix` 从 tertiary 算出来（浅色模式混 12% 白，深色模式混 16% 底色），所以主题预设和深色模式会自动跟着变；白底上对比度约 4.6:1，仍可读。其他说明文字照旧用 tertiary。
+- **页面里不要重新定义 `--maas-text-*`**：概览、我的用量以前在深色模式下把 tertiary 改成了 #b4b8bd，导致这两页的说明文字比别的页亮。已删除，检查脚本会把这种写法标成 `[override]`。
 - **`--maas-text-disabled` 不能用在要读的文字上**：它在白底上对比度只有约 3:1，达不到小字的可读性标准（4.5:1）。页面副标题以前用的就是这个灰，已改成 tertiary。
 - **不写 `#888`、`#999`、`#666`、`rgba(0,0,0,.45)`**：这些是 ant-design 默认风格的灰，不跟随深色模式和主题预设。
 - **成功文字不用 `--maas-success`**：那是亮绿色，在白底上做文字太浅，文字用 `--maas-text-success`。
@@ -128,6 +133,7 @@ uv run scripts/check_colors.py /path/to/maas-ui --path src/views/KeysView.vue
 - `[inline]` 模板内联 `style` 里写死的颜色
 - `[dark]` `html.dark` 规则里重复设置的中性灰
 - `[legacy]` 旧变量名
+- `[override]` 页面或组件里重新定义了 `--maas-text-*`
 
 同一条规则里设置了背景色的（彩色底上的文字）、选择器里带 tag / badge / pill / chip / tone / tooltip 的配色会自动跳过。确实需要写死颜色的地方（比如始终是深色底的代码查看器），在规则里加一行注释说明原因，脚本就会跳过：
 

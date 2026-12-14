@@ -10,6 +10,7 @@ Usage:
 Reports, per file:
   literal   `color:` set to a hex / rgb / hsl literal
   legacy    old variable names (--maas-ink*, --maas-muted, --maas-caption-text, --ui-text*)
+  override  a page or component redefining a --maas-text-* token locally
   inline    literal colour in a template style="..." attribute
   dark      html.dark rule that re-sets a neutral grey literal (tokens are already dark-aware)
 
@@ -92,6 +93,9 @@ def scan_css(text: str, offset_line: int, rel: str, hits: list):
         short = flat[-60:]
         for m in LEGACY.finditer(body):
             hits.append((rel, line, "legacy", f"{short} {{ ...var({m.group(0)})... }}"))
+        # pages must not redefine the shared text tokens (breaks cross-page consistency)
+        for m in re.finditer(r"(?<![-\w])(--maas-text(-[a-z]+)?)\s*:", body):
+            hits.append((rel, line, "override", f"{short} {{ {m.group(1)}: ... }}"))
         if CODE.search(flat) or PALETTE.search(flat) or EXEMPT in body:
             continue
         on_fill = bool(FILL.search(body))
@@ -189,7 +193,7 @@ def main():
         print(f"  {line:>5}  [{kind}] {msg}")
     kinds = {
         k: sum(1 for h in hits if h[2] == k)
-        for k in ("literal", "inline", "dark", "legacy")
+        for k in ("literal", "inline", "dark", "legacy", "override")
     }
     summary = ", ".join(f"{k} {v}" for k, v in kinds.items() if v)
     print(
