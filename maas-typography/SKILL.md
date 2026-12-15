@@ -41,7 +41,8 @@ description: |
 | 角色 | 字号 | 字重 | 例子 |
 |---|---|---|---|
 | 页面标题 | title 20 | semibold 600 | PageHeader 的 h1、详情页顶部的主标题 |
-| 卡片 / 分区标题 | section 16 | semibold 600 | 卡片、面板、图表、设置分组、弹窗里的分组标题 |
+| 卡片 / 分区标题 | section 16 | semibold 600 | 页面里单独的卡片、面板、图表、设置分组、弹窗里的分组标题 |
+| 条目卡片标题 | body 14 | semibold 600 | 网格或列表里重复出现的同类卡片的名称：模型广场的模型名、资源池的容量池卡片名 |
 | 正文 | body 14 | regular 400 | 段落、表格单元格、列表行、表单值、卡片主文字 |
 | 正文里的强调 | body 14 | medium 500 | 列表里的名称、设置行的标签 |
 | 统计卡指标名 | body 14 | medium 500 | 大号数字上方的名称，如"近 24 小时消费" |
@@ -57,14 +58,19 @@ description: |
 - **字重只有 400 / 500 / 600**。650、700、800、`bold` 一律算 600；标题之外不用 600，正文强调用 500。
 - **12px 只给贴着数据的小字**：表头、标签、时间戳、ID、单位。给人读的名称不要用 12，统计卡指标名用 14，字段名用 13（最初版本把它们都归成 12，实际看太小，已调整）。
 - **按角色选档，不按"离哪个数字近"选**。比如一个 15px 的东西，是卡片标题就用 16，是正文就用 14。
-- **同类模块必须完全一致**：所有卡片标题一样大，所有表头一样，所有统计数字一样。
+- **卡片标题分两档，按"是否重复出现"判断**：
+  - 一个区块只有一张、用来给这块内容起名字的卡片（如"调用趋势""模型用量分布""计费配置"），标题用 section 16 / 600。
+  - 用 `v-for` 渲染、一屏会出现很多张的同类卡片（如模型卡片、容量池卡片），标题用 body 14 / 600。16px 在网格里太抢眼，卡片一多页面会很重。
+  - 拿不准时看模板：标题所在的卡片在 `v-for` 里，就是条目卡片。
+- **同类模块必须完全一致**：所有区块卡片标题一样大，所有条目卡片标题一样大，所有表头一样，所有统计数字一样。
 
 ## 怎么写
 
 ```css
 /* 好 */
 .xxx-card-title { font-size: var(--maas-type-section); font-weight: var(--maas-weight-semibold); }
-.xxx-stat-label { font-size: var(--maas-type-meta); font-weight: var(--maas-weight-medium); }
+.xxx-item-card-name { font-size: var(--maas-type-body); font-weight: var(--maas-weight-semibold); }  /* v-for 里的条目卡片 */
+.xxx-stat-label { font-size: var(--maas-type-body); font-weight: var(--maas-weight-medium); }
 .xxx-stat-value { font-size: var(--maas-type-stat); font-weight: var(--maas-weight-semibold); }
 .xxx-amount { font: var(--maas-weight-medium) var(--maas-type-meta)/18px var(--maas-font-mono); }
 

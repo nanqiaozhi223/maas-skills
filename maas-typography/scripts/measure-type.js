@@ -15,7 +15,8 @@
   const ROLES = {
     'page title (20/600)': { sel: '.page-header h1', size: 20, weight: 600 },
     'page subtitle (13/400)': { sel: '.page-header p', size: 13, weight: 400 },
-    'card / section title (16/600)': { sel: '.page-container :is(section, article, .ant-card, [class*="card"], [class*="panel"]) :is(h2, h3, [class*="-title"]):not(.page-header *):not(th *):not(th):not(.ant-table *)', size: 16, weight: 600 },
+    'item card title (14/600)': { sel: '.page-container :is(.square-model-head h3, .capacity-card-name strong)', size: 14, weight: 600 },
+    'card / section title (16/600)': { sel: '.page-container :is(section, article, .ant-card, [class*="card"], [class*="panel"]) :is(h2, h3, [class*="-title"]):not(.page-header *):not(th *):not(th):not(.ant-table *):not(.square-model-head h3):not(.capacity-card-name *)', size: 16, weight: 600 },
     'table head (12/500)': { sel: '.page-container .ant-table-thead th', size: 12, weight: 500 },
     'table cell (14/400)': { sel: '.page-container .ant-table-tbody td', size: 14, weight: 400 },
     'stat label (14/500)': { sel: '.page-container :is(div, article, section):is([class*="stat"], [class*="metric"]) > :is([class*="label"], span:first-child, small:first-child)', size: 14, weight: 500 },
